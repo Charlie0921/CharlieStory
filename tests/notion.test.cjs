@@ -38,6 +38,11 @@ test('publication is opt-in; archived, trashed and draft content is excluded',()
  assert.equal(model.isPublic(page({properties:{Status:{select:{name:'Published'}}}}),'notes'),true);
  assert.equal(model.isPublic(page({properties:{Status:{select:{name:'In progress'}}}}),'notes'),false);
 });
+test('activity and award badges read separate Notion properties without status fallback',()=>{
+ const mapped=portfolio.mapProject(page({properties:{'Activity Type':{select:{name:'Competition'}},Award:{rich_text:[{plain_text:'Best Use of Auth0'}]},Category:{select:{name:'Full Stack'}},Status:{select:{name:'Complete'}}}}));
+ assert.equal(mapped.activityType,'Competition');assert.equal(mapped.award,'Best Use of Auth0');assert.equal(mapped.category,'Full Stack');
+ const empty=portfolio.mapProject(page());assert.equal(empty.activityType,'');assert.equal(empty.award,'');
+});
 test('URLs normalize valid bare domains and reject unsafe or non-URL values',()=>{
  assert.equal(model.safeUrl('tanyak20.netlify.app'),'https://tanyak20.netlify.app/');
  for(const value of ['javascript:alert(1)','data:text/html,hello','Competition ran confidential','//evil.example','https://user:pass@example.com'])assert.equal(model.safeUrl(value),'');

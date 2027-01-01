@@ -15,8 +15,9 @@ export const PROFILE = {
   location: "Pennsylvania / California",
   languages: "English · Korean · Chinese",
   education: "Penn State · B.S. Computer Science · Math minor",
-  grad: "Expected May 2027 · GPA 3.7",
-  open: "Open to Summer 2027 SWE internships and new-grad conversations",
+  grad: "Expected May 2027 · GPA 3.61",
+  open: "Open to New Grad Opportunities · Summer 2027",
+  targetRoles: "Software Engineer · Solutions Engineer · Business Analyst",
 };
 
 export const DOMAIN_LABEL = { enterprise: "Enterprise", research: "Research", product: "Product" } as const;
@@ -126,10 +127,10 @@ export const EXPERIENCE: Role[] = [
 ];
 
 export const SKILLS: SkillGroup[] = [
-  { group: "Languages", items: "TypeScript, JavaScript, Python, Java, C, SQL" },
+  { group: "Languages", items: "TypeScript, JavaScript, Python, MATLAB, Java, C, SQL" },
   { group: "Web", items: "React, Next.js, NestJS, Tailwind CSS, Firebase, Supabase" },
   { group: "Data / ML", items: "PyTorch, OpenCV, NumPy, Pandas, Computer Vision" },
-  { group: "Business Systems", items: "Workflow Automation, Requirements Analysis, REST APIs, MSSQL" }
+  { group: "Business Systems", items: "SAP Business One, EDI, Workflow Automation, Requirements Analysis, REST APIs, MSSQL" }
 ];
 
 export const TRACKS: Track[] = [

@@ -38,6 +38,8 @@ export function mapProject(page: NotionPage): Project {
     domain:
       domain === "research" || domain === "enterprise" ? domain : "product",
     category: option(p.Category),
+    activityType: option(p["Activity Type"]),
+    award: text(p.Award),
     org: text(p.Organization),
     status: option(p.Status),
     problem: "",

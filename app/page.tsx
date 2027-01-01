@@ -7,6 +7,25 @@ import NotionContent from "@/components/NotionContent";
 import NotesWindow from "@/components/windows/NotesWindow";
 import styles from "./portfolio.module.css";
 
+function Flower({ className }: { className: string }) {
+  return (
+    <svg
+      className={className}
+      width="1em"
+      height="1em"
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7" />
+    </svg>
+  );
+}
+
 export default function Page() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [experiences, setExperiences] = useState<Role[]>([]);
@@ -139,7 +158,7 @@ export default function Page() {
         <p>
           Full-stack development <i /> Business systems <i /> Applied AI
         </p>
-        <span className={styles.smallFlower}>✳</span>
+        <Flower className={styles.smallFlower} />
       </div>
 
       <section
@@ -195,8 +214,15 @@ export default function Page() {
                     {project.title}
                   </span>
                 )}
-                <span className={styles.projectBadge}>
-                  {project.status || "Project"}
+                <span className={styles.projectBadges}>
+                  {project.activityType && (
+                    <span className={styles.projectBadge}>{project.activityType}</span>
+                  )}
+                  {project.award && (
+                    <span className={`${styles.projectBadge} ${styles.awardBadge}`}>
+                      <span aria-hidden="true">🏆 </span>{project.award}
+                    </span>
+                  )}
                 </span>
                 <span className={styles.imageAction}>Explore project</span>
               </button>
@@ -285,7 +311,7 @@ export default function Page() {
           </a>
         </div>
         <div className={styles.aboutCard}>
-          <span className={styles.cardFlower}>✳</span>
+          <Flower className={styles.cardFlower} />
           <h3>A little about me</h3>
           <dl>
             <div>
@@ -345,8 +371,8 @@ export default function Page() {
               <summary>
                 <span className={styles.dates}>{role.dates}</span>
                 <span>
-                  <strong>{role.org}</strong>
-                  <span className={styles.roleTitle}>{role.title}</span>
+                  <strong>{role.title}</strong>
+                  <span className={styles.roleCompany}>{role.org}</span>
                 </span>
                 <span className={styles.expand} aria-hidden="true">
                   +
@@ -429,7 +455,11 @@ export default function Page() {
           <br />
           <span>that makes a difference.</span>
         </h2>
-        <p>{PROFILE.open}.</p>
+        <p>
+          {PROFILE.open}
+          <br />
+          {PROFILE.targetRoles}
+        </p>
         <a className={styles.darkButton} href={`mailto:${PROFILE.email}`}>
           Say hello
         </a>

@@ -8,6 +8,8 @@ export type Project = {
   status: string;
   domain: Domain;
   category?: string;
+  activityType?: string;
+  award?: string;
   problem: string;
   solution: string;
   stack: string[];

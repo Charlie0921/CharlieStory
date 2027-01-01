@@ -36,9 +36,6 @@ export default function NotesWindow() {
   if (loading)
     return (
       <div className={styles.contentLoading} role="status">
-        <span className={styles.loadingCharacter} aria-hidden="true">
-          <img src="/images/character/search.png" alt="" />
-        </span>
         <p>Loading notes…</p>
       </div>
     );

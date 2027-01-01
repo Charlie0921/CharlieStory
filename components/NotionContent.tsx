@@ -8,6 +8,43 @@ import {
   safeUrl,
 } from "@/lib/notion/model";
 import styles from "@/app/portfolio.module.css";
+import { isPdfUrl, youtubeEmbed } from "@/lib/notion/media";
+
+function Media({ block }: { block: ContentBlock }) {
+  const url = safeUrl(block.url);
+  if (!url) return null;
+  const youtube = youtubeEmbed(url);
+  const pdf = block.type === "pdf" || isPdfUrl(url);
+  const caption = plain(block.caption ?? []);
+  return (
+    <figure className={styles.mediaBlock}>
+      {youtube ? (
+        <iframe
+          className={styles.videoPreview}
+          src={youtube}
+          title={caption || "YouTube video"}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      ) : pdf ? (
+        <iframe
+          className={styles.pdfPreview}
+          src={url}
+          title={caption || "PDF document"}
+          loading="lazy"
+        />
+      ) : null}
+      <figcaption>
+        {caption ? <Rich items={block.caption ?? []} /> : null}
+        <a className={styles.mediaLink} href={url} target="_blank" rel="noreferrer">
+          {pdf ? "Open PDF in new tab" : youtube ? "Watch on YouTube" : caption ? "Open original" : `Open ${block.type === "bookmark" ? "link" : block.type}`}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
 
 function Rich({ items }: { items: RichText[] }) {
   return (
@@ -192,14 +229,7 @@ function Blocks({ items }: { items: ContentBlock[] }) {
       case "embed":
       case "bookmark":
       case "link_preview":
-        node = block.url ? (
-          <p>
-            <a href={block.url} target="_blank" rel="noreferrer">
-              {plain(block.caption ?? []) ||
-                `Open ${block.type === "bookmark" ? "link" : block.type}`}
-            </a>
-          </p>
-        ) : null;
+        node = <Media block={block} />;
         break;
       default:
         node = (
@@ -260,9 +290,6 @@ export default function NotionContent({
   if (!blocks)
     return (
       <div className={styles.contentLoading} role="status">
-        <span className={styles.loadingCharacter} aria-hidden="true">
-          <img src="/images/character/search.png" alt="" />
-        </span>
         <p>Loading content…</p>
       </div>
     );

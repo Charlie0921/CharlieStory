@@ -130,9 +130,6 @@ export default function Page() {
             <img src={profile.image} alt={profile.name} />
             <span>Hello, I’m {profile.name.split(" ")[0]}.</span>
           </div>
-          <span className={styles.heroComputer} aria-hidden="true">
-            <img src="/images/character/computer.png" alt="" />
-          </span>
           <span className={styles.artLabel}>software + systems + people</span>
         </div>
       </section>
@@ -223,13 +220,6 @@ export default function Page() {
         </div>
         {visible.length > 4 && (
           <div className={styles.projectToggleWrap}>
-            <span className={styles.projectCharacter} aria-hidden="true">
-              <img
-                src="/images/character/more%20project.png"
-                alt=""
-                loading="lazy"
-              />
-            </span>
             <button
               className={styles.projectToggle}
               type="button"
@@ -253,11 +243,6 @@ export default function Page() {
             className={`${styles.empty} ${loading ? styles.loadingState : ""}`}
             role="status"
           >
-            {loading && (
-              <span className={styles.loadingCharacter} aria-hidden="true">
-                <img src="/images/character/search.png" alt="" />
-              </span>
-            )}
             <p>
               {loading
                 ? "Loading projects…"
@@ -438,13 +423,6 @@ export default function Page() {
         className={styles.contact}
         aria-labelledby="contact-title"
       >
-        <span className={styles.contactCharacter} aria-hidden="true">
-          <img
-            src="/images/character/contact.png"
-            alt=""
-            loading="lazy"
-          />
-        </span>
         <p className={styles.eyebrow}>HAVE SOMETHING IN MIND?</p>
         <h2 id="contact-title">
           Let’s build something

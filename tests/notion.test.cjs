@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const ts = require('typescript');
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'charlie-notion-tests-'));
-for (const name of ['model', 'client', 'content', 'portfolio']) {
+for (const name of ['model', 'client', 'content', 'portfolio', 'media']) {
   const source = fs.readFileSync(path.join(__dirname, '..', 'lib', 'notion', `${name}.ts`), 'utf8');
   fs.writeFileSync(path.join(temporary, `${name}.js`), ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText);
 }
@@ -14,6 +14,17 @@ const model = require(path.join(temporary,'model.js'));
 const client = require(path.join(temporary,'client.js'));
 const content = require(path.join(temporary,'content.js'));
 const portfolio = require(path.join(temporary,'portfolio.js'));
+const media = require(path.join(temporary,'media.js'));
+test('YouTube previews accept supported URL formats and reject unrelated hosts', () => {
+ const id = 'abcdefghijk';
+ for (const url of [`https://youtu.be/${id}`, `https://www.youtube.com/watch?v=${id}`, `https://m.youtube.com/shorts/${id}`, `https://youtube.com/live/${id}`, `https://www.youtube-nocookie.com/embed/${id}`]) {
+  assert.equal(media.youtubeEmbed(url), `https://www.youtube-nocookie.com/embed/${id}`);
+ }
+ assert.equal(media.youtubeEmbed(`https://youtu.be/${id}?t=1m30s`), `https://www.youtube-nocookie.com/embed/${id}?start=90`);
+ for (const url of [`https://youtube.com.evil.example/watch?v=${id}`, 'javascript:alert(1)', 'https://youtube.com/watch?v=invalid']) assert.equal(media.youtubeEmbed(url), '');
+ assert.equal(media.isPdfUrl('https://files.example.com/Report.PDF?signature=example'), true);
+ assert.equal(media.isPdfUrl('https://example.com/page?file=report.pdf'), false);
+});
 const originalFetch = global.fetch;
 const originalKey = process.env.NOTION_API_KEY;
 process.on('exit',()=>{global.fetch=originalFetch; if(originalKey===undefined)delete process.env.NOTION_API_KEY;else process.env.NOTION_API_KEY=originalKey;});

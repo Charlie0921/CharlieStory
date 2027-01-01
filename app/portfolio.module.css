@@ -234,25 +234,6 @@
   transform: rotate(-10deg);
   z-index: 2;
 }
-.heroComputer {
-  position: absolute;
-  display: block;
-  width: 132px;
-  aspect-ratio: 1.15;
-  bottom: -8px;
-  right: -42px;
-  overflow: hidden;
-  transform: rotate(10deg);
-  z-index: 2;
-}
-.heroComputer img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform: scale(3.08);
-  transform-origin: 47% 49%;
-}
 .artLabel {
   font-size: 12px;
   position: absolute;
@@ -336,25 +317,7 @@
   align-items: center;
   justify-content: center;
   margin-top: 56px;
-  padding-top: 114px;
   position: relative;
-}
-.projectCharacter {
-  width: 100px;
-  aspect-ratio: 1;
-  overflow: hidden;
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-}
-.projectCharacter img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform: scale(3.25);
-  transform-origin: 50% 50%;
 }
 .projectToggle {
   display: inline-flex;
@@ -488,30 +451,11 @@
 .loadingState {
   text-align: center;
 }
-.loadingCharacter {
-  display: block;
-  width: 112px;
-  aspect-ratio: 1;
-  overflow: hidden;
-  margin: -18px auto 14px;
-  animation: searchFloat 1.1s ease-in-out infinite alternate;
-}
-.loadingCharacter img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform: scale(3.25);
-  transform-origin: 50% 50%;
-}
 .contentLoading {
   margin-top: 36px;
   padding: 24px 0 8px;
   text-align: center;
   color: var(--muted);
-}
-.contentLoading .loadingCharacter {
-  margin: 0 auto 16px;
 }
 .about {
   border-block: 1px solid var(--line);
@@ -662,21 +606,6 @@
   position: relative;
   margin: 20px 0 64px;
 }
-.contactCharacter {
-  display: block;
-  width: 128px;
-  aspect-ratio: 1;
-  overflow: hidden;
-  margin: -30px auto 8px;
-}
-.contactCharacter img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform: scale(3.15);
-  transform-origin: 49% 50%;
-}
 .contact h2 {
   font-size: clamp(35px, 4.5vw, 60px);
   line-height: 1.12;
@@ -804,10 +733,6 @@
   .handNote {
     font-size: 18px;
   }
-  .heroComputer {
-    width: 105px;
-    right: -18px;
-  }
   .about {
     gap: 40px;
   }
@@ -868,11 +793,6 @@
   .heroArt {
     max-width: 290px;
   }
-  .heroComputer {
-    width: 94px;
-    right: -8px;
-    bottom: 0;
-  }
   .hero .heroMeta {
     font-size: 12px;
   }
@@ -919,11 +839,7 @@
   }
   .projectToggleWrap {
     margin-top: 42px;
-    padding-top: 100px;
     justify-content: center;
-  }
-  .projectCharacter {
-    width: 86px;
   }
   .projectToggle {
     gap: 9px;
@@ -1029,6 +945,31 @@
 .notionContent {
   margin-top: 32px;
   overflow-wrap: anywhere;
+}
+.mediaBlock {
+  margin: 24px 0;
+  min-width: 0;
+}
+.videoPreview,
+.pdfPreview {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #f3f4f6;
+}
+.videoPreview {
+  aspect-ratio: 16 / 9;
+}
+.pdfPreview {
+  height: 70vh;
+  min-height: 320px;
+  max-height: 800px;
+}
+.mediaLink {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
 }
 .notionContent p {
   white-space: pre-wrap;
